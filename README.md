@@ -10,6 +10,12 @@ The goal is to be able to use paragraphs library items in entity reference field
 
 The 2.o series represents the additional libitems base field approach and removing the promoter_nref from the yse_reusable_node.
 
+## Preprocessing Submodule
+
+To make sure promoter processes a paragraph before other modules like yse_jumper, we use a submodule with the alphabetically pleasing name: 'yse_a_promoterhook'  Using module weights, implementation hooks or registry hooks did not work.   This may change in d11 when php annotations and hook order can be used.
+
+yse_a_promoterhook should be listed as a dependency in info.yml with an uninstall call in this module file.
+
 ## NOTE
 
 the final rendering may depend on yse_jumper preprocessing on the libitem parcel paragraph, you are encouraged to run both!

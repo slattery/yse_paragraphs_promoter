@@ -183,39 +183,8 @@ function yse_paragraphs_promoter_entity_base_field_info_alter(&$fields, EntityTy
   }
 }
 
-
-// cache concerns include promoter node save
-function yse_paragraphs_promoter_preprocess_paragraph(&$variables) {
-
-  if ($variables['paragraph']->get('parent_type')->value == 'paragraphs_library_item') {
-    if (!empty($variables['paragraph']->_referringItem)) {
-      //get promoter entity
-      if ($variables['paragraph']->_referringItem->getRoot()->get('promoter')) {
-        $promoter = $variables['paragraph']->_referringItem->getRoot()->get('promoter')->entity;
-      }
-      //find out if this is the primary reusable_item (this is different from share_path)
-      //next check that this is not nested, but it the primary libitem for the field
-      //first step is the libitem
-      $p = $variables['paragraph']->_referringItem->getRoot()->getEntity();
-      //second would be a 'from_libary' paragraph in a field
-      if (!empty($p) && $p->getEntityTypeId() == 'paragraphs_library_item') {
-        $pp = $p->_referringItem->getRoot()->getEntity();
-      }
-      if (!empty($pp) && $pp->getEntityTypeId() == 'paragraph' && $pp->getType() == 'from_library') {
-        //third would be a node if we were in that position.
-        $ppp = $pp->_referringItem->getRoot()->getEntity();
-      }
-      //check that we aren't in a standalone card which would count as nesting
-      //if we are at the top, and not in a card stack, there should be no more fields to traverse
-      //we could check for nid match at the route and here as well but we could have self in stack
-      if (!empty($ppp) && $ppp->getEntityTypeId() == 'node' && $ppp->getType() == 'yse_reusable_item') {
-        $variables['reusable_remote'] = $ppp->_referringItem ? FALSE : TRUE;
-      }
-
-      if ($promoter) {
-        $variables['promoter_path'] = $promoter->toUrl()->toString();
-        $variables['promoter_title'] = $promoter->getTitle();
-      }
-    }
+function yse_paragraphs_promoter_modules_uninstalled($modules) {
+  if (in_array('mymodule', $modules)) {
+    \Drupal::service('module_installer')->uninstall(['yse_a_promoterhook']);
   }
 }

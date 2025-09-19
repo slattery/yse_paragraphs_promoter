@@ -3,5 +3,6 @@ package: 'YSE Web Operations'
 core_version_requirement: '^9 || ^10'
 dependencies:
   - paragraphs:paragraphs
+  - yse_a_promoterhook:yse_a_promoterhook
 description: 'Plugin to override paragraph behavior options when options are set on a from_library type paragraph.'
 type: module

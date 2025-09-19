@@ -1,0 +1,7 @@
+name: 'YSE Paragraphs Promoter Hook'
+package: 'YSE Web Operations'
+core_version_requirement: '^9 || ^10'
+dependencies:
+  - paragraphs:paragraphs
+description: 'adds promoter_path variable to paragraphs for twig to use.'
+type: module
