@@ -1,7 +1,9 @@
-name: 'YSE Paragraphs Promoter Hook'
-package: 'YSE Web Operations'
-core_version_requirement: '^9 || ^10'
-dependencies:
-  - paragraphs:paragraphs
-description: 'adds promoter_path variable to paragraphs for twig to use.'
+name: 'YSE Paragraphs Promoter Hook (empty)'
 type: module
+description: 'No longer used: YSE Paragraphs Promoter does this itself. Its database updates uninstall this module.'
+package: 'YSE Web Operations'
+version: v3.0.0
+core_version_requirement: ^11.5
+lifecycle: deprecated
+lifecycle_link: 'https://github.com/slattery/yse_paragraphs_promoter#updating-from-version-2'
+hidden: true

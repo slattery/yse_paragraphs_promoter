@@ -1,6 +1,12 @@
 {
   "name": "slattery/yse_paragraphs_promoter",
-  "description": "Pair paragraphs libraryitems with a dedicated node for use in Content contexts.",
+  "description": "Creates a node for each paragraph added to the Paragraphs library, so that it can be used in content reference fields.",
   "type": "drupal-custom-module",
-  "license": "GPL-2.0-or-later"
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=8.3",
+    "drupal/core": "^11.5",
+    "drupal/entity_usage": "^2 || ^5",
+    "drupal/paragraphs": "^1.23"
+  }
 }
