@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\yse_paragraphs_promoter\Kernel;
 
+use Drupal\paragraphs_library\LibraryItemInterface;
 use Drupal\path_alias\Entity\PathAlias;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -24,6 +25,7 @@ class PromoterFieldTest extends PromoterTestBase {
     foreach (['/node/' . $this->page->id() . '/edit?destination=/admin', '/about/team'] as $path) {
       $item = $this->promote($path);
       $stored = $this->container->get('entity_type.manager')->getStorage('paragraphs_library_item')->loadUnchanged($item->id());
+      $this->assertInstanceOf(LibraryItemInterface::class, $stored);
       $this->assertSame($this->page->id(), $stored->get('promoter')->target_id, $path);
     }
   }

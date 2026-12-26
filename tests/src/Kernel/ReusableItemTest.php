@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\yse_paragraphs_promoter\Kernel;
 
 use Drupal\field\Entity\FieldStorageConfig;
+use Drupal\paragraphs\ParagraphInterface;
 use Drupal\paragraphs_library\Entity\LibraryItem;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -27,6 +28,7 @@ class ReusableItemTest extends PromoterTestBase {
     $this->assertTrue($nodes[0]->isPublished());
 
     $paragraph = $nodes[0]->get('field_reusable_paragraph')->entity;
+    $this->assertInstanceOf(ParagraphInterface::class, $paragraph);
     $this->assertSame('from_library', $paragraph->bundle());
     $this->assertSame($item->id(), $paragraph->get('field_reusable_paragraph')->target_id);
 
