@@ -1,0 +1,7 @@
+name: 'YSE Paragraphs Promoter test'
+type: module
+description: 'Records the template variables of paragraphs.'
+package: Testing
+core_version_requirement: ^11.5
+dependencies:
+  - yse_paragraphs_promoter:yse_paragraphs_promoter
