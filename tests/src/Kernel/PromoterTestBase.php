@@ -42,7 +42,6 @@ abstract class PromoterTestBase extends KernelTestBase {
     'entity_reference_revisions',
     'paragraphs',
     'paragraphs_library',
-    'yse_a_promoterhook',
     'yse_paragraphs_promoter',
     'yse_paragraphs_promoter_test',
   ];

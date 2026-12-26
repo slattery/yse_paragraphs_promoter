@@ -35,4 +35,19 @@ class UpdateTest extends PromoterTestBase {
     );
   }
 
+  /**
+   * Tests that the empty submodule is uninstalled, and nothing else.
+   */
+  public function testSubmoduleIsUninstalled(): void {
+    $this->installSchema('user', ['users_data']);
+    $this->enableModules(['yse_a_promoterhook']);
+    \Drupal::moduleHandler()->loadInclude('yse_paragraphs_promoter', 'post_update.php');
+    yse_paragraphs_promoter_post_update_uninstall_submodule();
+    $this->assertFalse(\Drupal::moduleHandler()->moduleExists('yse_a_promoterhook'));
+    $this->assertTrue(\Drupal::moduleHandler()->moduleExists('yse_paragraphs_promoter'));
+
+    // A site without the submodule can run the update too.
+    yse_paragraphs_promoter_post_update_uninstall_submodule();
+  }
+
 }

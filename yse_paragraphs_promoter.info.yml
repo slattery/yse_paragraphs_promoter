@@ -9,4 +9,3 @@ dependencies:
   - drupal:node
   - paragraphs:paragraphs
   - paragraphs:paragraphs_library
-  - yse_paragraphs_promoter:yse_a_promoterhook

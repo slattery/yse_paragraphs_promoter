@@ -52,4 +52,19 @@ class TemplateVariablesTest extends PromoterTestBase {
     }
   }
 
+  /**
+   * Tests that YSE Jumper can use the variables for its share links.
+   */
+  public function testBeforeYseJumper(): void {
+    if (!$this->container->get('extension.list.module')->exists('yse_jumper')) {
+      $this->markTestSkipped('YSE Jumper is not available.');
+    }
+    $this->enableModules(['yse_jumper']);
+    $item = $this->promote('/node/' . $this->page->id() . '/edit');
+    $this->renderEntity($item);
+    $variables = $this->getVariables($item);
+    $this->assertSame($this->page->toUrl()->toString() . '#' . $variables['dom_id'], $variables['share_path']);
+    $this->assertSame('Source page', $variables['share_title']);
+  }
+
 }

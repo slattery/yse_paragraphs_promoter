@@ -17,3 +17,14 @@ function yse_paragraphs_promoter_post_update_remove_node_setting(): void {
     }
   }
 }
+
+/**
+ * Uninstall the YSE Paragraphs Promoter Hook submodule, which is now empty.
+ */
+function yse_paragraphs_promoter_post_update_uninstall_submodule(): void {
+  // Don't uninstall dependents: the module list may be cached from before the
+  // update, when this module still depended on the submodule.
+  if (\Drupal::moduleHandler()->moduleExists('yse_a_promoterhook')) {
+    \Drupal::service('module_installer')->uninstall(['yse_a_promoterhook'], FALSE);
+  }
+}
