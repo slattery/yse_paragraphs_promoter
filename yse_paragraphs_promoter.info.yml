@@ -1,8 +1,12 @@
 name: 'YSE Paragraphs Promoter'
-package: 'YSE Web Operations'
-core_version_requirement: '^9 || ^10'
-dependencies:
-  - paragraphs:paragraphs
-  - yse_a_promoterhook:yse_a_promoterhook
-description: 'Plugin to override paragraph behavior options when options are set on a from_library type paragraph.'
 type: module
+description: 'Creates a node for each paragraph added to the Paragraphs library, so that it can be used in content reference fields.'
+package: 'YSE Web Operations'
+version: v3.0.0
+core_version_requirement: ^11.5
+dependencies:
+  - drupal:menu_ui
+  - drupal:node
+  - paragraphs:paragraphs
+  - paragraphs:paragraphs_library
+  - yse_paragraphs_promoter:yse_a_promoterhook
