@@ -129,12 +129,12 @@ function yse_paragraphs_promoter_paragraphs_library_item_insert(EntityInterface 
 }
 
 
-function yse_paragraphs_promoter_entity_base_field_info(EntityTypeInterface $entity_type) {
+/**
+ * Implements hook_entity_base_field_info().
+ */
+function yse_paragraphs_promoter_entity_base_field_info(EntityTypeInterface $entity_type): array {
+  $fields = [];
   if ($entity_type->id() === 'paragraphs_library_item') {
-    $stored_promoter = \Drupal::service('entity.definition_update_manager')->getFieldStorageDefinition('promoter', $entity_type->id());
-
-    //even though this is the def I get back, I don't get the promoter field back as a field without reloading the def.
-    //if (empty($stored_promoter)) {
     $fields['promoter'] = BaseFieldDefinition::create('entity_reference')
       ->setLabel(t('Promoter Node'))
       ->setDescription(t('The node that promoted this item.'))
@@ -142,28 +142,19 @@ function yse_paragraphs_promoter_entity_base_field_info(EntityTypeInterface $ent
       ->setSetting('target_type', 'node')
       ->setSetting('handler', 'default:node')
       ->setDefaultValueCallback('Drupal\yse_paragraphs_promoter\Service\Promoter::getPromoterNid')
-      ->setDisplayOptions('view', array(
+      ->setDisplayOptions('view', [
         'region' => 'hidden',
         'weight' => 0,
-      ))
-      ->setDisplayOptions('form', array(
+      ])
+      ->setDisplayOptions('form', [
         'region' => 'hidden',
         'weight' => 0,
-      ))
+      ])
       ->setDisplayConfigurable('form', TRUE)
       ->setDisplayConfigurable('view', TRUE);
-
-    \Drupal::service('entity.definition_update_manager')->installFieldStorageDefinition('promoter', $entity_type->id(), 'yse_paragraphs_promoter', $fields['promoter']);
-    $stored_def = \Drupal::service('entity.definition_update_manager')->getFieldStorageDefinition('promoter', $entity_type->id());
-    \Drupal::service('entity.definition_update_manager')->updateFieldStorageDefinition($stored_def);
-    \Drupal::service('entity_type.manager')->clearCachedDefinitions();
-    \Drupal::service('entity.definition_update_manager')->updateEntityType($entity_type);
-
-    return $fields;
-    //  }
   }
+  return $fields;
 }
-
 
 /**
  * Implements hook_entity_base_field_info_alter().
