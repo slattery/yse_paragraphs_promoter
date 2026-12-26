@@ -37,49 +37,6 @@ function yse_paragraphs_promoter_help($route_name, RouteMatchInterface $route_ma
 }
 
 
-/**
- * Implements hook_config_schema_info_alter().
- */
-function yse_paragraphs_promoter_config_schema_info_alter(&$definitions) {
-  $definitions['paragraphs.paragraphs_type.*.third_party.paragraphs_library']['mapping']['create_reusableitem_node'] = [
-    'type' => 'boolean',
-    'label' => 'Create a ResuableItem node when promoting to a library item.',
-  ];
-}
-
-function yse_paragraphs_promoter_form_paragraphs_type_form_alter(&$form, FormStateInterface $form_state) {
-  // Adds paragraph type grouping to the form.
-  /** @var \Drupal\paragraphs\ParagraphsTypeInterface $paragraph_type */
-  $paragraph_type = $form_state->getFormObject()->getEntity();
-  if ($paragraph_type->id() != 'from_library') {
-    $form['create_reusableitem_node'] = [
-      '#type' => 'checkbox',
-      '#title' => t('Create a ResuableItem node when promoting to a library item'),
-      '#default_value' => $paragraph_type->getThirdPartySetting('paragraphs_library', 'create_reusableitem_node', FALSE),
-      '#states' => [
-        'enabled' => [':input[name="allow_library_conversion"]' => ['checked' => TRUE]],
-      ],
-    ];
-    $form['#entity_builders'][] = 'yse_paragraphs_promoter_form_paragraphs_type_form_builder';
-    //TODO control/sync the types available to the yse_reusable_item field config.  Right now it is any.
-  }
-}
-
-/**
- * Add node creation setting to work with the library items promotion setting.
- *
- */
-function yse_paragraphs_promoter_form_paragraphs_type_form_builder($entity_type, ParagraphsTypeInterface $type, &$form, FormStateInterface $form_state) {
-  if ($form_state->getValue('create_reusableitem_node') && $form_state->getValue('allow_library_conversion')) {
-    $type->setThirdPartySetting('paragraphs_library', 'create_reusableitem_node', $form_state->getValue('create_reusableitem_node'));
-  }
-  else {
-    $type->unsetThirdPartySetting('paragraphs_library', 'create_reusableitem_node');
-  }
-}
-
-
-
 function yse_paragraphs_promoter_paragraphs_library_item_predelete(EntityInterface $library_item) {
   $nids = array_values(
     \Drupal::entityQuery('node')->accessCheck(FALSE)
