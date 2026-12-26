@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\yse_paragraphs_promoter\Kernel;
 
+use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\paragraphs_library\Entity\LibraryItem;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -70,6 +71,16 @@ class ReusableItemTest extends PromoterTestBase {
   public function testEmptyLibraryItem(): void {
     LibraryItem::create(['label' => 'Empty'])->save();
     $this->assertSame('Empty', $this->getReusableItems()[0]->label());
+  }
+
+  /**
+   * Tests that the node shows the paragraph, also without a body field.
+   */
+  public function testDisplay(): void {
+    $this->assertNull(FieldStorageConfig::loadByName('node', 'body'));
+    $item = $this->promote();
+    $this->renderEntity($this->getReusableItems()[0]);
+    $this->getVariables($item);
   }
 
 }

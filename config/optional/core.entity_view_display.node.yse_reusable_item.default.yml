@@ -3,7 +3,6 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.node.yse_reusable_item.body
     - field.field.node.yse_reusable_item.field_reusable_paragraph
     - node.type.yse_reusable_item
   module:
@@ -29,6 +28,5 @@ content:
     weight: 0
     region: content
 hidden:
-  body: true
   langcode: true
   search_api_excerpt: true
