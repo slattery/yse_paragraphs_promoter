@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\yse_paragraphs_promoter\Kernel;
 
+use Drupal\paragraphs_library\Entity\LibraryItem;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -61,6 +62,14 @@ class ReusableItemTest extends PromoterTestBase {
 
     $messages = $this->container->get('messenger')->all();
     $this->assertStringContainsString('(' . $nodes[0]->id() . ') has been unpublished', (string) $messages['status'][0]);
+  }
+
+  /**
+   * Tests that a library item without a paragraph also gets a node.
+   */
+  public function testEmptyLibraryItem(): void {
+    LibraryItem::create(['label' => 'Empty'])->save();
+    $this->assertSame('Empty', $this->getReusableItems()[0]->label());
   }
 
 }

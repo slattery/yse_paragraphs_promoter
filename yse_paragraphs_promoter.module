@@ -101,17 +101,6 @@ function yse_paragraphs_promoter_paragraphs_library_item_predelete(EntityInterfa
 }
 
 function yse_paragraphs_promoter_paragraphs_library_item_insert(EntityInterface $library_item) {
-  // Check that this paragraph type wants a ResuableItem node via getThirdPartySetting
-  // $library_item->paragraphs->entity
-  $mamatype = $library_item->paragraphs->entity->get('parent_type')->value;
-  $itemtype = $library_item->paragraphs->entity->getType();
-  $makenode = $library_item->paragraphs->entity->getParagraphType()->getThirdPartySetting('paragraphs_library', 'create_reusableitem_node', FALSE);
-
-  //check to see that this para type allows node creation
-  if (!isset($makenode)) {
-    return;
-  }
-
   $paranode = \Drupal::entityTypeManager()->getStorage('node')->create(
     [
       'type' => 'yse_reusable_item',
