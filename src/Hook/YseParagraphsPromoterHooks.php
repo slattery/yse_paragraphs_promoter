@@ -7,6 +7,9 @@ namespace Drupal\yse_paragraphs_promoter\Hook;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Hook\Order\OrderBefore;
+use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\StringTranslation\StringTranslationTrait;
+use Drupal\Core\Url;
 use Drupal\node\NodeInterface;
 use Drupal\paragraphs_library\LibraryItemInterface;
 
@@ -14,6 +17,21 @@ use Drupal\paragraphs_library\LibraryItemInterface;
  * Hook implementations for yse_paragraphs_promoter.
  */
 class YseParagraphsPromoterHooks {
+
+  use StringTranslationTrait;
+
+  /**
+   * Implements hook_help().
+   */
+  #[Hook('help')]
+  public function help(string $route_name, RouteMatchInterface $route_match): ?string {
+    if ($route_name !== 'help.page.yse_paragraphs_promoter') {
+      return NULL;
+    }
+    $topic = Url::fromRoute('help.help_topic', ['id' => 'yse_paragraphs_promoter.reusable_items']);
+    return '<h2>' . $this->t('About') . '</h2>'
+      . '<p>' . $this->t('The YSE Paragraphs Promoter module creates a <em>Reusable Item</em> node for each paragraph added to the library, so that it can be used in fields that refer to content. See <a href=":topic">Using a paragraph from the library as content</a> for details.', [':topic' => $topic->toString()]) . '</p>';
+  }
 
   /**
    * Implements hook_preprocess_HOOK() for paragraph templates.
